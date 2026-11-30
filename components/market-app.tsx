@@ -12,8 +12,10 @@ import { NewsFeed } from './news-feed'
 import { BuzzPicks } from './buzz-picks'
 import { StockLookup } from './stock-lookup'
 import { EarningsReport } from './earnings-report'
+import { MarketAI } from './market-ai'
+import { MarketOrb } from './market-orb'
 
-type Tab = 'buzz' | 'news' | 'earnings' | 'watchlist'
+type Tab = 'buzz' | 'news' | 'earnings' | 'watchlist' | 'ai'
 
 type MarketAppProps = {
   initialTickers: Ticker[]
@@ -50,6 +52,7 @@ export function MarketApp({ initialTickers, initialWatchlist, initialError, acco
     { id: 'news', label: 'Stock news' },
     { id: 'earnings', label: 'Earnings Report' },
     { id: 'watchlist', label: 'Watchlist' },
+    { id: 'ai', label: 'Market AI' },
   ]
 
   function onTabKeyDown(e: React.KeyboardEvent) {
@@ -99,6 +102,11 @@ export function MarketApp({ initialTickers, initialWatchlist, initialError, acco
                   active ? 'border-primary text-foreground' : 'border-transparent text-muted-foreground hover:text-foreground',
                 )}
               >
+                {t.id === 'ai' && (
+                  <span className="flex size-4 items-center [&>span]:size-4">
+                    <MarketOrb />
+                  </span>
+                )}
                 {t.label}
                 {t.id === 'watchlist' && (
                   <span className="rounded bg-muted px-1.5 font-mono text-xs tabular text-muted-foreground">
@@ -146,6 +154,16 @@ export function MarketApp({ initialTickers, initialWatchlist, initialError, acco
         className="mx-auto w-full max-w-4xl px-5 py-6 md:px-8 md:py-8"
       >
         {tab === 'earnings' && <EarningsReport />}
+      </main>
+
+      <main
+        id="panel-ai"
+        role="tabpanel"
+        aria-labelledby="tab-ai"
+        hidden={tab !== 'ai'}
+        className="mx-auto w-full max-w-3xl px-5 py-6 md:px-8 md:py-8"
+      >
+        <MarketAI />
       </main>
 
       <div
